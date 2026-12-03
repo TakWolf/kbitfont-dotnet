@@ -121,7 +121,7 @@ foreach (var (codePoint, glyph) in font.Characters)
     Console.WriteLine($"advance: {glyph.Advance}");
     foreach (var bitmapRow in glyph.Bitmap)
     {
-        var text = string.Join("", bitmapRow.Select(color => color <= 127 ? "  " : "██"));
+        var text = string.Concat(bitmapRow.Select(color => color <= 127 ? "  " : "██"));
         Console.WriteLine($"{text}*");
     }
     Console.WriteLine();
@@ -155,7 +155,7 @@ foreach (var (codePoint, glyph) in font.Characters)
     Console.WriteLine($"advance: {glyph.Advance}");
     foreach (var bitmapRow in glyph.Bitmap)
     {
-        var text = string.Join("", bitmapRow.Select(color => color <= 127 ? "  " : "██"));
+        var text = string.Concat(bitmapRow.Select(color => color <= 127 ? "  " : "██"));
         Console.WriteLine($"{text}*");
     }
     Console.WriteLine();
