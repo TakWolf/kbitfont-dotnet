@@ -29,6 +29,6 @@ public class LoadSaveTests
         var savePath = Path.Combine(PathUtil.CreateTempDir(), fontFileName);
         var font = KbitFont.LoadKbitx(loadPath);
         font.SaveKbitx(savePath);
-        Assert.Equal(File.ReadAllText(loadPath).Replace("\r\n", "\n"), File.ReadAllText(savePath));
+        Assert.Equal(File.ReadAllText(loadPath).ReplaceLineEndings("\n"), File.ReadAllText(savePath));
     }
 }

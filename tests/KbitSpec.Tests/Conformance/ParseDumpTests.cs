@@ -23,6 +23,6 @@ public class ParseDumpTests
     {
         var data = File.ReadAllText(Path.Combine("assets", fontDir, fontFileName));
         var font = KbitFont.ParseKbitx(data);
-        Assert.Equal(data.Replace("\r\n", "\n"), font.DumpKbitxToString());
+        Assert.Equal(data.ReplaceLineEndings("\n"), font.DumpKbitxToString());
     }
 }
