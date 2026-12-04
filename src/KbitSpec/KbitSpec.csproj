@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <AssemblyName>KbitFont</AssemblyName>
+        <IsAotCompatible>true</IsAotCompatible>
 
         <Title>KbitFont</Title>
         <Description>A library for handling Bits'N'Picas native save format files ('.kbits' and '.kbitx')</Description>
