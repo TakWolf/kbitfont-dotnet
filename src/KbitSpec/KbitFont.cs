@@ -182,7 +182,7 @@ public class KbitFont : ICopyable<KbitFont>, IEquatable<KbitFont>
                         {
                             font.Characters[codePoint.Value] = glyph;
                         }
-                        else if (glyphName is not null)
+                        if (glyphName is not null)
                         {
                             font.NamedGlyphs[glyphName] = glyph;
                         }
@@ -201,17 +201,27 @@ public class KbitFont : ICopyable<KbitFont>, IEquatable<KbitFont>
                         var rightCodePoint = Kbitx.GetAttrInt(node, Kbitx.AttrRightUnicode);
                         var rightGlyphName = Kbitx.GetAttrString(node, Kbitx.AttrRightName);
 
-                        (KbitGlyphKey, KbitGlyphKey)? keys = (leftCodePoint, leftGlyphName, rightCodePoint, rightGlyphName) switch
+                        if (leftCodePoint is not null)
                         {
-                            (not null, _, not null, _) => (leftCodePoint.Value, rightCodePoint.Value),
-                            (_, not null, _, not null) => (leftGlyphName, rightGlyphName),
-                            (not null, _, _, not null) => (leftCodePoint.Value, rightGlyphName),
-                            (_, not null, not null, _) => (leftGlyphName, rightCodePoint.Value),
-                            _ => null
-                        };
-                        if (keys is not null)
+                            if (rightCodePoint is not null)
+                            {
+                                font.KernPairs[(leftCodePoint.Value, rightCodePoint.Value)] = offset.Value;
+                            }
+                            if (rightGlyphName is not null)
+                            {
+                                font.KernPairs[(leftCodePoint.Value, rightGlyphName)] = offset.Value;
+                            }
+                        }
+                        if (leftGlyphName is not null)
                         {
-                            font.KernPairs[keys.Value] = offset.Value;
+                            if (rightCodePoint is not null)
+                            {
+                                font.KernPairs[(leftGlyphName, rightCodePoint.Value)] = offset.Value;
+                            }
+                            if (rightGlyphName is not null)
+                            {
+                                font.KernPairs[(leftGlyphName, rightGlyphName)] = offset.Value;
+                            }
                         }
                         break;
                     }
