@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Xml;
 
 namespace KbitSpec.Utils;
@@ -38,28 +39,12 @@ internal static class Kbitx
     public const string XmlRootStart = $"<{TagRoot}>\n";
     public const string XmlRootClose = $"</{TagRoot}>\n";
 
-    public static string? GetAttrString(XmlNode node, string key)
-    {
-        var value = node.Attributes?[key]?.Value;
-        if (value is not null)
-        {
-            value = value.Trim();
-            if (value is not "")
-            {
-                return value;
-            }
-        }
-        return null;
-    }
+    public static string? GetAttrString(XmlNode node, string key) => node.Attributes?[key]?.Value.Trim();
 
     public static int? GetAttrInt(XmlNode node, string key)
     {
         var value = GetAttrString(node, key);
-        if (value is not null)
-        {
-            return int.Parse(value);
-        }
-        return null;
+        return int.TryParse(value, out var result) ? result : null;
     }
 
     public static void WriteXmlTagLine(TextWriter writer, string tag, ReadOnlySpan<(string, object)> attrs)

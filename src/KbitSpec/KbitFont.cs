@@ -171,7 +171,7 @@ public class KbitFont : ICopyable<KbitFont>, IEquatable<KbitFont>
                         var data = Kbitx.GetAttrString(node, Kbitx.AttrData);
 
                         List<List<byte>>? bitmap = null;
-                        if (data is not null)
+                        if (!string.IsNullOrEmpty(data))
                         {
                             using var stream = new MemoryStream(Base64.DecodeNoPadding(data));
                             bitmap = stream.ReadBitmap();
