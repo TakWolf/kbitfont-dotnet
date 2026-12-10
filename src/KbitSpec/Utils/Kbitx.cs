@@ -44,7 +44,7 @@ internal static class Kbitx
     public static int? GetAttrInt(XmlNode node, string key)
     {
         var value = GetAttrString(node, key);
-        return int.TryParse(value, out var result) ? result : null;
+        return int.TryParse(value, CultureInfo.InvariantCulture, out var result) ? result : null;
     }
 
     public static void WriteXmlTagLine(TextWriter writer, string tag, ReadOnlySpan<(string, object)> attrs)
@@ -53,7 +53,8 @@ internal static class Kbitx
         writer.Write(tag);
         foreach (var (key, value) in attrs)
         {
-            var stringValue = value.ToString()!.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("\"", "&#34;").Replace("'", "&#39;");
+            var stringValue = value is int number ? number.ToString(CultureInfo.InvariantCulture) : (string)value;
+            stringValue = stringValue.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("\"", "&#34;").Replace("'", "&#39;");
 
             writer.Write(' ');
             writer.Write(key);
