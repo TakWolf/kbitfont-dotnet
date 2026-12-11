@@ -3,7 +3,7 @@ namespace KbitSpec.Tests;
 public class KbitGlyphKeyTests
 {
     [Fact]
-    public void TestValue1()
+    public void TestIntegerValueAccess()
     {
         var value = new KbitGlyphKey(42);
         Assert.True(value.IsInt);
@@ -13,7 +13,7 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestValue2()
+    public void TestStringValueAccess()
     {
         var value = new KbitGlyphKey("hello");
         Assert.True(value.IsString);
@@ -23,13 +23,13 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestValue3()
+    public void TestRejectNullStringValue()
     {
         Assert.Throws<ArgumentNullException>(() => new KbitGlyphKey(null!));
     }
 
     [Fact]
-    public void TestValue4()
+    public void TestDefaultValueIsIntegerZero()
     {
         KbitGlyphKey value = default;
         Assert.True(value.IsInt);
@@ -37,7 +37,7 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestValue5()
+    public void TestDeconstructIntegerValue()
     {
         var value = new KbitGlyphKey(42);
         var (intValue, stringValue) = value;
@@ -46,7 +46,7 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestValue6()
+    public void TestDeconstructStringValue()
     {
         var value = new KbitGlyphKey("hello");
         var (intValue, stringValue) = value;
@@ -55,7 +55,7 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestValue7()
+    public void TestImplicitConversionFromInteger()
     {
         KbitGlyphKey value = 42;
         Assert.True(value.IsInt);
@@ -63,7 +63,7 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestValue8()
+    public void TestImplicitConversionFromString()
     {
         KbitGlyphKey value = "hello";
         Assert.True(value.IsString);
@@ -71,21 +71,21 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestValue9()
+    public void TestExplicitConversionToInteger()
     {
         var value = (int)new KbitGlyphKey(42);
         Assert.Equal(42, value);
     }
 
     [Fact]
-    public void TestValue10()
+    public void TestExplicitConversionToString()
     {
         var value = (string)new KbitGlyphKey("hello");
         Assert.Equal("hello", value);
     }
 
     [Fact]
-    public void TestValue11()
+    public void TestExplicitConversionRejectsWrongValueType()
     {
         Assert.Throws<InvalidOperationException>(() => (string)new KbitGlyphKey(42));
         Assert.Throws<InvalidOperationException>(() => (int)new KbitGlyphKey("hello"));
@@ -106,7 +106,7 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestEquals1()
+    public void TestEqualIntegersCompareEqual()
     {
         var a = new KbitGlyphKey(42);
         var b = new KbitGlyphKey(42);
@@ -117,7 +117,7 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestEquals2()
+    public void TestDifferentIntegersCompareUnequal()
     {
         var a = new KbitGlyphKey(1);
         var b = new KbitGlyphKey(42);
@@ -128,7 +128,7 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestEquals3()
+    public void TestEqualStringsCompareEqual()
     {
         var a = new KbitGlyphKey("hello");
         var b = new KbitGlyphKey("hello");
@@ -139,7 +139,7 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestEquals4()
+    public void TestDifferentStringsCompareUnequal()
     {
         var a = new KbitGlyphKey("hello");
         var b = new KbitGlyphKey("world");
@@ -150,7 +150,7 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestEquals5()
+    public void TestIntegerComparesUnequalToString()
     {
         var a = new KbitGlyphKey(42);
         var b = new KbitGlyphKey("hello");
@@ -161,7 +161,7 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestEquals6()
+    public void TestStringComparesUnequalToInteger()
     {
         var a = new KbitGlyphKey("hello");
         var b = new KbitGlyphKey(42);
@@ -172,7 +172,7 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestGetHashCode1()
+    public void TestEqualIntegersHaveEqualHashCodes()
     {
         var a = new KbitGlyphKey(42);
         var b = new KbitGlyphKey(42);
@@ -180,7 +180,7 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestGetHashCode2()
+    public void TestEqualStringsHaveEqualHashCodes()
     {
         var a = new KbitGlyphKey("hello");
         var b = new KbitGlyphKey("hello");
@@ -188,7 +188,7 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestGetHashCode3()
+    public void TestIntegerAndStringHashCodesDiffer()
     {
         var a = new KbitGlyphKey(42);
         var b = new KbitGlyphKey("hello");
@@ -196,14 +196,14 @@ public class KbitGlyphKeyTests
     }
 
     [Fact]
-    public void TestToString1()
+    public void TestIntegerStringRepresentation()
     {
         var value = new KbitGlyphKey(42);
         Assert.Equal("42", value.ToString());
     }
 
     [Fact]
-    public void TestToString2()
+    public void TestStringValueRepresentation()
     {
         var value = new KbitGlyphKey("hello");
         Assert.Equal("hello", value.ToString());

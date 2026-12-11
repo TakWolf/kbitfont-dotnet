@@ -151,7 +151,7 @@ public class StreamExtensionsTests
     }
 
     [Fact]
-    public void TestBitmap1()
+    public void TestBitmapRoundTripWithMixedRows()
     {
         List<List<byte>> bitmap = [
             [0x00, 0x00, 0xFF, 0xFF, 0x80],
@@ -168,7 +168,7 @@ public class StreamExtensionsTests
     }
 
     [Fact]
-    public void TestBitmap2()
+    public void TestBitmapRoundTripWithLongLiteralRow()
     {
         List<List<byte>> bitmap = [Enumerable.Range(0, 1050).Select(i => (byte)(i % 0xFF)).ToList()];
 
@@ -181,7 +181,7 @@ public class StreamExtensionsTests
     }
 
     [Fact]
-    public void TestBitmap3()
+    public void TestBitmapRoundTripWithLongZeroRun()
     {
         List<List<byte>> bitmap = [Enumerable.Range(0, 1050).Select(_ => (byte)0x00).ToList()];
 
@@ -194,7 +194,7 @@ public class StreamExtensionsTests
     }
 
     [Fact]
-    public void TestBitmap4()
+    public void TestBitmapRoundTripWithLongGrayRun()
     {
         List<List<byte>> bitmap = [Enumerable.Range(0, 1050).Select(_ => (byte)0x80).ToList()];
 
@@ -207,7 +207,7 @@ public class StreamExtensionsTests
     }
 
     [Fact]
-    public void TestBitmap5()
+    public void TestBitmapRoundTripWithLongOpaqueRun()
     {
         List<List<byte>> bitmap = [Enumerable.Range(0, 1050).Select(_ => (byte)0xFF).ToList()];
 
